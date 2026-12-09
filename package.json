@@ -1,6 +1,6 @@
 {
   "name": "korean-geocode-batch",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "주소를 좌표로 대량 변환하고 좌표를 주소로 되돌리며 장소를 거리순으로 찾는 Node.js 라이브러리 | Batch-geocode addresses, reverse-geocode coordinates and search places sorted by distance.",
   "keywords": [
     "korean",
