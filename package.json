@@ -1,0 +1,52 @@
+{
+  "name": "korean-geocode-batch",
+  "version": "1.0.0",
+  "description": "주소를 좌표로 대량 변환하고 좌표를 주소로 되돌리며 장소를 거리순으로 찾는 Node.js 라이브러리 | Batch-geocode addresses, reverse-geocode coordinates and search places sorted by distance.",
+  "keywords": [
+    "korean",
+    "korea",
+    "geocoding",
+    "reverse-geocoding",
+    "place-search",
+    "좌표변환",
+    "지오코딩",
+    "역지오코딩",
+    "장소검색",
+    "대량좌표변환",
+    "apick"
+  ],
+  "license": "MIT",
+  "author": "APICK (https://apick.app)",
+  "homepage": "https://apick.app/dev_guide/geo_batch_geocode?utm_source=npm&utm_medium=lib&utm_campaign=korean-geocode-batch",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lead788/korean-geocode-batch.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lead788/korean-geocode-batch/issues"
+  },
+  "main": "./src/index.cjs",
+  "module": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "require": "./src/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "sideEffects": false
+}
