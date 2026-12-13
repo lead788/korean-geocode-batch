@@ -2,15 +2,45 @@
 
 [![npm](https://img.shields.io/npm/v/korean-geocode-batch.svg)](https://www.npmjs.com/package/korean-geocode-batch) [![license](https://img.shields.io/npm/l/korean-geocode-batch.svg)](LICENSE)
 
-**주소를 좌표로 대량 변환하고 좌표를 주소로 되돌리며 장소를 거리순으로 찾는 Node.js 라이브러리.** Batch-geocode addresses, reverse-geocode coordinates and search places sorted by distance.
+**주소를 좌표로 대량 변환하고 좌표를 주소로 되돌리며 장소를 거리순으로 찾는 Node.js 라이브러리.**
+
+**Batch-geocode addresses, reverse-geocode coordinates and search places sorted by distance.**
 
 의존성 없음 · Node.js 18+ · TypeScript 타입 포함 · ESM/CommonJS 지원
 
-[에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [인증키 발급](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [개발가이드](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [전체 API](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
+Zero dependencies · Node.js 18+ · TypeScript types included · ESM and CommonJS
+
+[에이픽 사이트 Site](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [인증키 발급 Get a key](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [개발가이드 Guide](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [REST 연동 가이드 REST guide](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [전체 API All APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
 
 > 이 기능은 [에이픽(APICK)](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)의 일부입니다. **인증키 하나로 계좌·신분증·사업자·등기·차량·부동산·택배·OCR·AI 생성까지 에이픽의 모든 API를 그대로 쓸 수 있습니다.**
+>
+> This is one feature of [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch). **One API key gives you every APICK API — account and ID checks, business and corporate data, registry, vehicles, real estate, parcel tracking, OCR and AI generation.**
 
-## 30초 시작
+## 개요 / Overview
+
+`korean-geocode-batch`는 에이픽(APICK) REST API 중 **좌표 변환·장소 검색** 기능을 Node.js 에서 바로 호출하도록 감싼 의존성 없는 클라이언트입니다. 주소를 좌표로 대량 변환하고 좌표를 주소로 되돌리며 장소를 거리순으로 찾는 Node.js 라이브러리.
+
+- 제공 함수 3개: `batchGeocode()`, `reverseGeocode()`, `searchPlaces()`.
+- 대표 함수 `batchGeocode()` — 대량 주소 좌표 변환 (필수 입력: `addresses`).
+- 요청과 응답은 JSON 입니다. 인증키는 `APICK_API_KEY` 환경변수 또는 `{ apiKey }` 옵션으로 넘깁니다.
+- 요금이 차감되지 않는 `{ test: true }` 체험 호출과, 요금 없는 오류 응답을 제공합니다.
+
+`korean-geocode-batch` is a zero-dependency Node.js client for the **Korean geocoding, reverse geocoding and place search** feature of the APICK REST API. Batch-geocode addresses, reverse-geocode coordinates and search places sorted by distance.
+
+- 3 functions: `batchGeocode()`, `reverseGeocode()`, `searchPlaces()`.
+- Main function `batchGeocode()` — Bulk address to coordinates conversion (required input: `addresses`).
+- Requests and responses are JSON. Pass the API key with the `APICK_API_KEY` environment variable or the `{ apiKey }` option.
+- A free `{ test: true }` mode returns a fixed sample response without charging points; error responses are never charged.
+
+| 함수 Function | 하는 일 | What it does | 요금 Price |
+| --- | --- | --- | --- |
+| `batchGeocode()` | 대량 주소 좌표 변환 | Bulk address to coordinates conversion | 40P |
+| `reverseGeocode()` | 좌표→주소·행정구역 변환 | Coordinates to address and district conversion | 20P |
+| `searchPlaces()` | 장소 검색·거리 정렬 | Place search with distance sorting | 20P |
+
+요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. / Points are charged per successful call; error responses are free. 자세한 단가는 [개발가이드](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에 있습니다. / Full pricing is in the [developer guide](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch).
+
+## 30초 시작 / Quick start
 
 ```bash
 npm install korean-geocode-batch
@@ -20,15 +50,16 @@ npm install korean-geocode-batch
 const { batchGeocode } = require('korean-geocode-batch');
 
 // 인증키는 APICK_API_KEY 환경변수 또는 { apiKey } 옵션으로 전달합니다.
+// Pass the API key via the APICK_API_KEY environment variable or the { apiKey } option.
 const result = await batchGeocode({ addresses: 'sample-addresses' });
 console.log(result.data);
 ```
 
-## 에이픽 인증키 발급받기
+## 에이픽 인증키 발급받기 / Get an APICK API key
 
-1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다.
-2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)의 내 정보에서 API 인증키를 발급받아 복사합니다.
-3. 터미널에서 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다.
+1. [에이픽 사이트](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에서 회원가입합니다. 승인·심사·계약은 없고, 가입하면 무료 포인트가 지급됩니다. / Sign up at [APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch). No approval or contract is needed, and free points are granted on sign-up.
+2. 로그인한 뒤 [마이페이지](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)의 내 정보에서 API 인증키를 발급받아 복사합니다. / After logging in, copy your API key from [My page](https://apick.app/my_page?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch).
+3. 환경변수로 등록합니다. 코드에는 키를 직접 적지 않는 것을 권장합니다. / Store it in an environment variable instead of hard-coding it.
 
 ```bash
 # macOS / Linux
@@ -38,22 +69,25 @@ export APICK_API_KEY=YOUR_API_KEY
 $env:APICK_API_KEY = "YOUR_API_KEY"
 ```
 
-같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. 시작 방법은 [시작하기 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에서 자세히 볼 수 있습니다.
+같은 인증키로 이 패키지뿐 아니라 에이픽의 모든 API를 쓸 수 있습니다. / The same key works for every APICK API. [시작하기 가이드 Getting started](https://apick.app/dev_guide/start?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
 
-## 먼저 요금 없이 체험하기
+## 먼저 요금 없이 체험하기 / Try it for free first
 
-1. [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에 가입하고 인증키를 발급받습니다. 가입하면 무료 포인트가 지급됩니다.
-2. `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다.
+`{ test: true }` 옵션(또는 REST 주소 끝의 `/test`)을 주면 포인트가 차감되지 않는 고정 응답으로 연동을 확인할 수 있습니다. 응답 값은 형식 확인용 예시이며 실제 조회 결과가 아닙니다. / With `{ test: true }` (or `/test` at the end of a REST path) you get a fixed sample response and no points are charged. The values are format examples, not real lookup results.
 
 ```js
 await batchGeocode({ addresses: 'sample-addresses' }, { test: true });
 ```
 
-## REST API 로 직접 호출하기 (RESTful 연동 가이드)
+```bash
+node -e "require('korean-geocode-batch').batchGeocode({'addresses':'sample-addresses'}, { test: true }).then(console.log)"
+```
 
-라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app` 이고, 인증은 `Authorization: Bearer <인증키>` 헤더로 합니다. 주소 끝에 `/test` 를 붙이면 요금 없이 응답 형식을 확인할 수 있습니다.
+## REST API 로 직접 호출하기 / Call the REST API directly
 
-**대량 주소 좌표 변환** — 요금 없이 먼저 확인(`/test`):
+라이브러리 없이 어떤 언어에서든 HTTP 로 호출할 수 있습니다. 요청 주소는 `https://apick.app`, 인증은 `Authorization: Bearer <인증키>` 헤더입니다. / You can call it from any language over HTTP. Base URL `https://apick.app`, authentication via the `Authorization: Bearer <API key>` header.
+
+**대량 주소 좌표 변환 / Bulk address to coordinates conversion** — 요금 없이 먼저 확인(`/test`) / free check first (`/test`):
 
 ```bash
 curl -X POST https://apick.app/rest/geo_batch_geocode/test \
@@ -62,7 +96,7 @@ curl -X POST https://apick.app/rest/geo_batch_geocode/test \
   -d '{"addresses":"sample-addresses"}'
 ```
 
-실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다:
+실제 호출은 같은 요청에서 주소의 `/test` 만 빼면 됩니다. / For a real call, drop `/test` from the URL:
 
 ```bash
 curl -X POST https://apick.app/rest/geo_batch_geocode \
@@ -71,92 +105,360 @@ curl -X POST https://apick.app/rest/geo_batch_geocode \
   -d '{"addresses":"sample-addresses"}'
 ```
 
-- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다.
-- 모든 입력값·응답 예시·오류 코드는 [대량 주소 좌표 변환 개발가이드](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에 있습니다.
+- 성공하면 JSON(또는 PDF 파일)이 오고, 오류는 HTTP 상태와 `error` 정보로 옵니다. 오류 응답은 요금이 차감되지 않습니다. / Success returns JSON (or a PDF file); errors return an HTTP status and `error` details, and are not charged.
+- 모든 입력값·응답 예시·오류 코드는 [대량 주소 좌표 변환 개발가이드](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)에 있습니다. / Every input, response example and error code is in the [developer guide](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch).
 
-## 라이브러리로 바로 호출하기
+## 사용법 / Usage
 
-먼저 `npm install korean-geocode-batch` 를 한 뒤 한 줄로 응답을 확인해 볼 수 있습니다(Node.js 18+).
+함수마다 호출 방법, 입력값(한국어·영어 설명), 응답 샘플, 응답 필드, 오류를 정리했습니다. / For each function: how to call it, inputs (Korean and English descriptions), a sample response, response fields and errors.
 
-```bash
-node -e "require('korean-geocode-batch').batchGeocode({'addresses':'sample-addresses'}, { test: true }).then(console.log)"
-```
+### `batchGeocode(input, options?)` — 대량 주소 좌표 변환 / Bulk address to coordinates conversion
 
-코드에서는 인증키를 환경변수(`APICK_API_KEY`)로 두면 옵션 없이 바로 호출됩니다.
+- **하는 일 / Purpose**: 대량 주소 좌표 변환 / Bulk address to coordinates conversion. REST `POST /rest/geo_batch_geocode`, 40P / 40 P.
+- **필수 입력 / Required input**: `addresses`.
+
+호출 예 / Example call:
 
 ```js
 const { batchGeocode } = require('korean-geocode-batch');
-
 const result = await batchGeocode({ addresses: 'sample-addresses' });
 console.log(result);
 ```
 
-## 제공 함수
+**입력값 / Parameters**
 
-| 함수 | 설명 | 판매가 |
-| --- | --- | --- |
-| `batchGeocode()` | 대량 주소 좌표 변환 | 40P |
-| `reverseGeocode()` | 좌표→주소·행정구역 변환 | 20P |
-| `searchPlaces()` | 장소 검색·거리 정렬 | 20P |
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `addresses` | string | 필수 / Required | 주소 목록. 최대 50건 | Address list. Up to 50 |
+| `addrType` | string | 선택 / Optional | 주소 유형 (기본 auto) (auto, parcel, road) | Address type (default auto) (auto, parcel, road) |
+| `dedupe` | boolean | 선택 / Optional | 중복 주소를 한 번만 조회 (기본 true) | Look up duplicate addresses only once (default true) |
 
-요금은 실제 호출 기준으로 차감되며 오류 응답은 차감되지 않습니다. 자세한 단가와 규칙은 개발가이드를 확인하세요.
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
 
-### `batchGeocode(input, options?)` — 대량 주소 좌표 변환
+```json
+{
+  "data": {
+    "summary": {
+      "requested": 2,
+      "unique": 2,
+      "matched": 2,
+      "failed": 0,
+      "partial": false,
+      "elapsedMs": 180
+    },
+    "items": [
+      {
+        "input": "서울특별시 강남구 역삼동 808",
+        "indexes": [
+          0
+        ],
+        "matched": true,
+        "addrType": "parcel",
+        "normalized": {
+          "full": "서울특별시 강남구 역삼동 808",
+          "jibunAddress": "서울특별시 강남구 역삼동 808",
+          "roadAddress": "",
+          "sido": "서울특별시",
+          "sigungu": "강남구",
+          "eupmyeondong": "역삼동",
+          "ri": "",
+          "adminDong": "역삼1동",
+          "jibun": "808",
+          "detail": ""
+        },
+        "codes": {
+          "pnu": "1168010100108080000",
+          "bjdongCode": "1168010100",
+          "lawdCd": "11680",
+          "adminDongCode": "1168064000",
+          "sidoCode": "11",
+          "sigunguCode": "11680"
+        },
+        "point": {
+          "x": 127.0250516,
+          "y": 37.5043681,
+          "crs": "EPSG:4326"
+        }
+      },
+      {
+        "input": "서울특별시 강남구 역삼동 858",
+        "indexes": [
+          1
+        ],
+        "matched": true,
+        "addrType": "parcel",
+        "normalized": {
+          "full": "서울특별시 강남구 역삼동 858",
+          "jibunAddress": "서울특별시 강남구 역삼동 858",
+          "roadAddress": "",
+          "sido": "서울특별시",
+          "sigungu": "강남구",
+          "eupmyeondong": "역삼동",
+          "ri": "",
+          "adminDong": "역삼1동",
+          "jibun": "858",
+          "detail": ""
+        },
+        "codes": {
+          "pnu": "1168010100108580000",
+          "bjdongCode": "1168010100",
+          "lawdCd": "11680",
+          "adminDongCode": "1168064000",
+          "sidoCode": "11",
+          "sigunguCode": "11680"
+        },
+        "point": {
+          "x": 127.0283226,
+          "y": 37.4981701,
+          "crs": "EPSG:4326"
+        }
+      }
+    ]
+  },
+  "api": {
+    "cost": 40,
+    "success": true,
+    "ms": 190
+  }
+}
+```
 
-| 파라미터 | 타입 | 필수 | 설명 |
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `addresses` | string | 필수 | 주소 목록. 최대 50건 |
-| `addrType` | string | 선택 | 주소 유형 (기본 auto) (auto, parcel, road) |
-| `dedupe` | boolean | 선택 | 중복 주소를 한 번만 조회 (기본 true) |
+| `data.summary.requested` | integer | 요청한 주소 수(중복 포함)입니다. | Number of addresses requested (including duplicates). |
+| `data.summary.unique` | integer | 중복 제거 뒤 실제 조회한 주소 수입니다. | Number of addresses actually looked up after removing duplicates. |
+| `data.summary.matched` | integer | 좌표를 찾은 주소 수입니다. | Number of addresses with coordinates found. |
+| `data.summary.failed` | integer | 찾지 못하거나 시간이 초과된 주소 수입니다. | Number of addresses not found or timed out. |
+| `data.summary.partial` | boolean | 시간 초과로 일부를 처리하지 못했으면 true입니다. | true if some could not be processed because of a timeout. |
+| `data.summary.elapsedMs` | integer | 처리에 걸린 시간(밀리초)입니다. | Processing time (milliseconds). |
+| `data.items[]` | array | 조회한 주소마다 한 항목입니다. 중복 제거 뒤의 순서입니다. | One item per address looked up. In the order after removing duplicates. |
+| `data.items[].input` | string | 공백을 정리한 입력 주소입니다. | Input address with whitespace cleaned up. |
+| `data.items[].indexes[]` | array | 입력 목록에서 이 주소가 있던 위치(0부터)입니다. 같은 주소가 여러 번 있으면 위치가 여러 개 담깁니다. | Position(s) of this address in the input list (zero-based). If the same address appears multiple times, multiple positions are included. |
+| `data.items[].matched` | boolean | 좌표를 찾았는지 여부입니다. | Whether coordinates were found. |
+| `data.items[].addrType` | string | 찾은 주소 유형(parcel·road)입니다. 찾은 항목에만 있습니다. | Address type found (parcel·road). Present only for found items. |
+| `data.items[].normalized` | object | 정제된 주소입니다. 항목 구성은 주소 표준화 API의 normalized와 같습니다. | Cleaned address. The item structure is the same as normalized in the address standardization API. |
+| `data.items[].codes` | object | 필지번호·법정동코드·지역코드·행정동코드·시도·시군구 코드입니다. 항목 구성은 주소 표준화 API의 codes와 같습니다. | Parcel ID, legal-dong code, region code, administrative dong code, and province/city and city/district codes. The item structure is the same as codes in the address standardization API. |
+| `data.items[].error` | string | 찾지 못한 항목의 안내입니다. 주소를 찾지 못했습니다. 또는 시간 초과 문구입니다. | Message for an item that was not found. Either the address was not found or a timeout message. |
+| `api.cost` | integer | 차감된 포인트입니다. 실패한 응답은 0입니다. | Points charged. 0 for failed responses. |
+| `api.ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
 
-### `reverseGeocode(input, options?)` — 좌표→주소·행정구역 변환
+### `reverseGeocode(input, options?)` — 좌표→주소·행정구역 변환 / Coordinates to address and district conversion
 
-| 파라미터 | 타입 | 필수 | 설명 |
+- **하는 일 / Purpose**: 좌표→주소·행정구역 변환 / Coordinates to address and district conversion. REST `POST /rest/geo_reverse`, 20P / 20 P.
+- **필수 입력 / Required input**: -.
+
+호출 예 / Example call:
+
+```js
+const { reverseGeocode } = require('korean-geocode-batch');
+const result = await reverseGeocode({ x: 1, y: 1 });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `x` | number | 선택 / Optional | 경도 (-180~180). point 를 쓰지 않을 때 필요합니다. | Longitude (-180 to 180). Required when point is not used. |
+| `y` | number | 선택 / Optional | 위도 (-90~90). point 를 쓰지 않을 때 필요합니다. | Latitude (-90 to 90). Required when point is not used. |
+| `point` | string | 선택 / Optional | 좌표 문자열 "경도,위도" (예: 127.025,37.504) | Coordinate string "longitude,latitude" (e.g., 127.025,37.504) |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
+
+```json
+{
+  "data": {
+    "point": {
+      "x": 127.0249287,
+      "y": 37.5044445,
+      "crs": "EPSG:4326"
+    },
+    "parcel": {
+      "address": "서울특별시 강남구 역삼동 808",
+      "zipcode": "06123"
+    },
+    "road": {
+      "address": "서울특별시 강남구 테헤란로 152",
+      "zipcode": "06123"
+    },
+    "zipcode": "06123",
+    "hierarchy": {
+      "sido": "서울특별시",
+      "sigungu": "강남구",
+      "eupmyeondong": "역삼동",
+      "ri": "",
+      "adminDong": "역삼1동"
+    },
+    "codes": {
+      "pnu": "",
+      "bjdongCode": "1168010100",
+      "lawdCd": "11680",
+      "adminDongCode": "1168064000",
+      "sidoCode": "11",
+      "sigunguCode": "11680"
+    }
+  },
+  "api": {
+    "cost": 20,
+    "success": true,
+    "ms": 60
+  }
+}
+```
+
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `x` | number | 선택 | 경도 (-180~180). point 를 쓰지 않을 때 필요합니다. |
-| `y` | number | 선택 | 위도 (-90~90). point 를 쓰지 않을 때 필요합니다. |
-| `point` | string | 선택 | 좌표 문자열 "경도,위도" (예: 127.025,37.504) |
+| `data.point.x` | number | 입력한 경도(소수 7자리 반올림)입니다. | Longitude entered (rounded to 7 decimal places). |
+| `data.point.y` | number | 입력한 위도(소수 7자리 반올림)입니다. | Latitude entered (rounded to 7 decimal places). |
+| `data.parcel` | object | 지번 주소입니다. 없으면 null입니다. | Lot-number address. null if none. |
+| `data.parcel.address` | string | 지번 주소입니다. | Lot number address. |
+| `data.parcel.zipcode` | string | 지번 주소의 우편번호입니다. | Postal code of the lot-number address. |
+| `data.road` | object | 도로명 주소입니다. 없으면 null입니다. | Road name address. null if none. |
+| `data.road.address` | string | 도로명 주소입니다. | Road name address. |
+| `data.road.zipcode` | string | 도로명 주소의 우편번호입니다. | Postal code of the road name address. |
+| `data.zipcode` | string | 대표 우편번호입니다. 지번 쪽 값을 먼저 씁니다. 없으면 빈 문자열입니다. | Representative postal code. The lot-number value is used first. Empty string if none. |
+| `data.hierarchy.sido` | string | 시도 이름입니다. | Province/city name. |
+| `data.hierarchy.sigungu` | string | 시군구 이름입니다. | City/district name. |
+| `data.hierarchy.eupmyeondong` | string | 읍면동 이름입니다. | Town/township/neighborhood (eup·myeon·dong) name. |
+| `data.hierarchy.ri` | string | 리 이름입니다. 없으면 빈 문자열입니다. | Ri (village) name. Empty string if none. |
+| `data.hierarchy.adminDong` | string | 행정동 이름입니다. | Administrative dong name. |
+| `data.codes.pnu` | string | 필지번호입니다. 확인하지 못하면 빈 문자열입니다. | Parcel ID. Empty string if it could not be confirmed. |
+| `data.codes.bjdongCode` | string | 법정동코드 10자리입니다. | 10-digit legal-dong code. |
+| `data.codes.lawdCd` | string | 시군구 단위 지역코드 5자리입니다. | 5-digit district-level region code. |
+| `data.codes.adminDongCode` | string | 행정동코드 10자리입니다. | 10-digit administrative dong code. |
+| `data.codes.sidoCode` | string | 시도 코드 2자리입니다. | 2-digit province/city code. |
+| `data.codes.sigunguCode` | string | 시군구 코드 5자리입니다. | 5-digit city/district code. |
+| `api.cost` | integer | 차감된 포인트입니다. 실패한 응답은 0입니다. | Points charged. 0 for failed responses. |
+| `api.ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
 
-### `searchPlaces(input, options?)` — 장소 검색·거리 정렬
+### `searchPlaces(input, options?)` — 장소 검색·거리 정렬 / Place search with distance sorting
 
-| 파라미터 | 타입 | 필수 | 설명 |
+- **하는 일 / Purpose**: 장소 검색·거리 정렬 / Place search with distance sorting. REST `POST /rest/geo_place_search`, 20P / 20 P.
+- **필수 입력 / Required input**: `query`.
+
+호출 예 / Example call:
+
+```js
+const { searchPlaces } = require('korean-geocode-batch');
+const result = await searchPlaces({ query: 'sample-query' });
+console.log(result);
+```
+
+**입력값 / Parameters**
+
+| 이름 Name | 타입 Type | 필수 Required | 설명 | Description |
+| --- | --- | --- | --- | --- |
+| `query` | string | 필수 / Required | 장소 검색어 | Place search query |
+| `origin` | string | 선택 / Optional | 기준점 "경도,위도" (예: 127.025,37.504) | Reference point "longitude,latitude" (e.g., 127.025,37.504) |
+| `x` | number | 선택 / Optional | 기준점 경도. origin 대신 사용합니다. | Reference point longitude. Used instead of origin. |
+| `y` | number | 선택 / Optional | 기준점 위도. origin 대신 사용합니다. | Reference point latitude. Used instead of origin. |
+| `radius` | number | 선택 / Optional | 반경(m), 1~5000. 주면 반경 밖 결과를 제외합니다. | Radius (m), 1 to 5000. If provided, results outside the radius are excluded. |
+| `sort` | string | 선택 / Optional | 정렬 (기본 distance, 기준점이 있을 때만 적용) (distance, relevance) | Sort (default distance, applies only when a reference point is given) (distance, relevance) |
+| `page` | integer | 선택 / Optional | 페이지 번호 (기본 1) | Page number (default 1) |
+| `size` | integer | 선택 / Optional | 페이지당 결과 수 (기본 10, 최대 20) | Results per page (default 10, max 20) |
+
+**응답 샘플 / Sample response** — 값은 개발가이드의 가상 예시이며 개인정보·인증키 모양은 가렸습니다. 실제 값은 조회 대상과 계정에 따라 다릅니다. / Values are fictional examples from the developer guide; personal data and keys are masked. Real values depend on the target and your account.
+
+```json
+{
+  "data": {
+    "query": "강남역",
+    "origin": {
+      "x": 127.0249287,
+      "y": 37.5044445,
+      "crs": "EPSG:4326"
+    },
+    "radius": 1000,
+    "page": {
+      "current": 1,
+      "size": 5,
+      "total": 196
+    },
+    "count": 1,
+    "items": [
+      {
+        "index": 0,
+        "id": "PLACE_0001",
+        "name": "강남역",
+        "category": {
+          "full": "교통시설 > 지하철 > 지하철역",
+          "large": "교통시설",
+          "middle": "지하철",
+          "small": "지하철역"
+        },
+        "address": {
+          "road": "",
+          "parcel": "서울특별시 강남구 역삼동 858"
+        },
+        "point": {
+          "x": 127.0277694,
+          "y": 37.4977446,
+          "crs": "EPSG:4326"
+        },
+        "distanceM": 786.9,
+        "bearing": 161.4
+      }
+    ]
+  },
+  "api": {
+    "cost": 20,
+    "success": true,
+    "ms": 45
+  }
+}
+```
+
+**응답 필드 / Response fields** (주요 항목 / main fields)
+
+| 필드 Field | 타입 Type | 설명 | Description |
 | --- | --- | --- | --- |
-| `query` | string | 필수 | 장소 검색어 |
-| `origin` | string | 선택 | 기준점 "경도,위도" (예: 127.025,37.504) |
-| `x` | number | 선택 | 기준점 경도. origin 대신 사용합니다. |
-| `y` | number | 선택 | 기준점 위도. origin 대신 사용합니다. |
-| `radius` | number | 선택 | 반경(m), 1~5000. 주면 반경 밖 결과를 제외합니다. |
-| `sort` | string | 선택 | 정렬 (기본 distance, 기준점이 있을 때만 적용) (distance, relevance) |
-| `page` | integer | 선택 | 페이지 번호 (기본 1) |
-| `size` | integer | 선택 | 페이지당 결과 수 (기본 10, 최대 20) |
+| `data.query` | string | 공백을 정리한 검색어입니다. | Search term with whitespace cleaned up. |
+| `data.origin` | object | 적용한 기준점입니다. 없으면 null입니다. | Reference point applied. null if none. |
+| `data.radius` | number | 받은 거리 제한(m)입니다. 보내지 않았으면 null입니다. | Distance limit (m) received. null if not sent. |
+| `data.page.current` | integer | 현재 페이지입니다. | Current page. |
+| `data.page.size` | integer | 페이지당 결과 수입니다. | Number of results per page. |
+| `data.page.total` | integer | 전체 검색 결과 수입니다. 알 수 없으면 null입니다. | Total number of search results. null if unknown. |
+| `data.count` | integer | 반환한 결과 수입니다. 반경으로 걸러졌으면 size보다 적습니다. | Number of results returned. If filtered by radius, it is less than size. |
+| `data.items[].index` | integer | 검색 관련도 순서의 위치(0부터)입니다. 거리순으로 정렬해도 원래 값을 유지합니다. | Position (zero-based) in search relevance order. The original value is kept even when sorted by distance. |
+| `data.items[].id` | string | 장소 식별자입니다. | Place identifier. |
+| `data.items[].name` | string | 장소 이름입니다. | Place name. |
+| `data.items[].distanceM` | number | 기준점과의 거리(m, 소수 1자리)입니다. 기준점이 있을 때만 있습니다. | Distance from the reference point (m, 1 decimal place). Present only when there is a reference point. |
+| `data.items[].bearing` | number | 기준점에서 본 방위(도, 북쪽 0·동쪽 90)입니다. 기준점이 있을 때만 있습니다. | Bearing from the reference point (degrees, north 0 · east 90). Present only when there is a reference point. |
+| `api.cost` | integer | 차감된 포인트입니다. 실패한 응답은 0입니다. | Points charged. 0 for failed responses. |
+| `api.ms` | integer | 처리 시간(밀리초)입니다. | Processing time (milliseconds). |
 
-## 옵션
+## 옵션 / Options
 
 ```js
 { apiKey, test, baseUrl, timeoutMs }
 ```
 
-- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다.
-- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다.
-- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다.
+- `apiKey` — 생략하면 `APICK_API_KEY` 환경변수를 사용합니다. / Falls back to the `APICK_API_KEY` environment variable.
+- `test` — `true` 이면 요금 없는 고정 응답으로 호출합니다. / `true` uses the free fixed-response test mode.
+- `baseUrl`, `timeoutMs` — 주소와 제한 시간(밀리초)을 바꿉니다. / Override the base URL and the timeout in milliseconds.
+- 실패하면 `ApickError`(`status`, `code`, `message`, `response`)를 던집니다. / Failures throw `ApickError` (`status`, `code`, `message`, `response`).
 
-## AI 에이전트로 쓰기
+## AI 에이전트로 쓰기 / Use from AI agents
 
-Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다.
+Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp)로 에이픽 도구를 바로 쓸 수 있습니다. / MCP clients such as Claude or Cursor can use APICK tools directly through [`apick-mcp`](https://www.npmjs.com/package/apick-mcp).
 
-## 에이픽 하나로 모든 API
+## 에이픽 하나로 모든 API / One key, every API
 
-이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다.
+이 패키지는 에이픽이 제공하는 수많은 API 중 하나입니다. 같은 인증키로 다른 기능을 추가해도 새 계약·새 심사·새 연동 방식이 필요 없습니다. / This package is one of many APICK APIs. Adding another feature needs no new contract, review or integration style.
 
-- **가입 한 번으로 시작** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다.
-- **필요한 기능을 그때그때 추가** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 모두 같은 인증키와 같은 요청 형식입니다.
-- **쓴 만큼만, 가격은 모두 공개** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다.
-- **체험부터 무료로** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다.
-- **개발자도, 비개발자도** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다.
+- **가입 한 번으로 시작 / Start with one sign-up** — 승인·심사·계약 없이 회원가입만으로 바로 연동합니다. / No approval or contract.
+- **필요한 기능을 그때그때 추가 / Add features as you need** — 계좌·본인 확인, 사업자·기업 정보, 등기부등본, 차량·부동산, 택배, 주소, 문서 OCR, 음성·이미지·영상 생성까지 같은 인증키와 같은 요청 형식입니다. / Account and identity checks, business data, registry, vehicles, real estate, parcels, addresses, document OCR and voice/image/video generation share one key and one request style.
+- **쓴 만큼만, 가격은 모두 공개 / Pay for what you use** — 월 고정비 없이 건당 판매가를 먼저 확인하고, 정상 처리된 요청에만 포인트가 차감됩니다. / No monthly fee; per-call prices are public and only successful requests are charged.
+- **체험부터 무료로 / Free to try** — `test: true` 옵션은 요금 없이 응답 형식을 확인합니다. / `test: true` shows the response format at no cost.
+- **개발자도, 비개발자도 / For developers and non-developers** — REST·npm 라이브러리·AI 도구(MCP)로 같은 요금에 연결하고, 개발 없이 사이트에서 바로 쓰는 업무도 있습니다. / Connect through REST, npm or MCP at the same price, or use many tasks on the website without coding.
 
-[에이픽에서 전체 API 보기](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [다른 기능별 패키지 모음](https://github.com/lead788/awesome-korean-api)
+[에이픽에서 전체 API 보기 / Browse all APIs](https://apick.app/all_products_list?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch) · [다른 기능별 패키지 모음 / More packages](https://github.com/lead788/awesome-korean-api)
 
-## 에이픽이 지원하는 전체 상품 (363개)
+## 에이픽이 지원하는 전체 상품 (369개)
 
 에이픽의 모든 상품은 **같은 인증키 하나**로 쓸 수 있습니다. 상품마다 이용 방법은 세 가지입니다.
 
@@ -166,7 +468,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 통합 SDK [`apick-api`](https://www.npmjs.com/package/apick-api) · AI 도구 [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) | 별도 패키지가 없는 상품을 포함해 **모든 상품**을 쓸 수 있습니다. 코드에서는 `apick-api`, Claude·Cursor 같은 AI 에이전트에서는 `apick-mcp` 를 쓰세요. |
 | REST API | 어떤 언어에서든 HTTP 로 **모든 상품**을 호출합니다. [REST 연동 가이드](https://apick.app/dev_guide/start?utm_source=github&utm_medium=readme&utm_campaign=korean-geocode-batch)와 [전체 상품 목록](https://apick.app/all_products_list?utm_source=github&utm_medium=readme&utm_campaign=korean-geocode-batch)에서 입력값과 응답을 확인하세요. |
 
-기능별 패키지 113종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
+기능별 패키지 112종을 한곳에 모은 목록은 [awesome-korean-api](https://github.com/lead788/awesome-korean-api) 에서도 볼 수 있습니다. 패키지가 없는 상품도 `apick-api`·`apick-mcp`·REST API 로 같은 요금에 쓸 수 있습니다.
 
 <details>
 <summary><b>계좌·본인 확인 (26개)</b></summary>
@@ -183,13 +485,13 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 </details>
 
 <details>
-<summary><b>사업자·기업·입찰 (63개)</b></summary>
+<summary><b>사업자·기업·입찰 (69개)</b></summary>
 
 | 분류 | 기능별 패키지 (npm·GitHub) | 패키지 없이 `apick-api`·`apick-mcp`·REST API 로 쓰는 상품 |
 | --- | --- | --- |
 | 입찰·조달 | [`korean-bid-notice`](https://www.npmjs.com/package/korean-bid-notice) — 입찰 기회 분석, 낙찰 경쟁 분석<br>[`korean-debarred-company`](https://www.npmjs.com/package/korean-debarred-company) — 부정당제재 업체 조회 | - |
 | 기업·공시 | [`korean-corp-disclosure`](https://www.npmjs.com/package/korean-corp-disclosure) — 공시 이벤트 분석, 기업 스냅샷, 재무 건전성 분석<br>[`korean-corp-finance`](https://www.npmjs.com/package/korean-corp-finance) — 기업 재무정보 | - |
-| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | - |
+| 부동산 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 매매 시장 분석, 전월세 시장 분석<br>[`korean-public-price`](https://www.npmjs.com/package/korean-public-price) — 공시가격 추이 분석, 상가·오피스텔 기준시가<br>[`korean-land-analysis`](https://www.npmjs.com/package/korean-land-analysis) — 토지 종합 분석, 주소·필지 입지 분석<br>[`korean-building-register`](https://www.npmjs.com/package/korean-building-register) — 건축물대장 조회, 건축물대장 등본 발급 접수<br>[`korean-tax-verify`](https://www.npmjs.com/package/korean-tax-verify) — 등기·증명서 발급확인, 국세 증명서 원본 확인<br>[`korean-court-auction`](https://www.npmjs.com/package/korean-court-auction) — 법원 경매 사건 조회, 법원 경매 목록 검색, 법원 경매 물건 사진, 법원 경매 신규·변경 피드<br>[`korean-court-auction-docs`](https://www.npmjs.com/package/korean-court-auction-docs) — 법원 경매 문서<br>[`korean-building-register-issue`](https://www.npmjs.com/package/korean-building-register-issue) — 건축물대장 초본 발급 접수<br>[`korean-land-register`](https://www.npmjs.com/package/korean-land-register) — 토지(임야)대장 등본 발급 접수<br>[`korean-realestate-registry`](https://www.npmjs.com/package/korean-realestate-registry) — 부동산 등기 검색, 부동산 등기 열람·발급<br>[`korean-corp-registry`](https://www.npmjs.com/package/korean-corp-registry) — 법인 등기 검색, 법인 등기 열람·발급<br>[`korean-registry-watch`](https://www.npmjs.com/package/korean-registry-watch) — 등기 변동 모니터링<br>[`korean-realestate-report`](https://www.npmjs.com/package/korean-realestate-report) — 부동산종합보고서 | 법원 경매 주소 역조회 · 법원 경매 예상 낙찰가 · 법원 경매 지역·용도 통계 · 법원 경매 시세 비교 · 법원 경매 권리관계 요약 · 법원 경매 종합 보고서 |
 | 정보 조회 | [`korean-real-estate-trade`](https://www.npmjs.com/package/korean-real-estate-trade) — 부동산 실거래가 조회 | - |
 | 사업자 | [`korean-biz-detail`](https://www.npmjs.com/package/korean-biz-detail) — 사업자 정보 조회<br>[`korean-biz-search`](https://www.npmjs.com/package/korean-biz-search) — 사업자 통합 검색<br>[`korean-business-search-pro`](https://www.npmjs.com/package/korean-business-search-pro) — 사업자 통합 검색 Pro, 기업 재무·상장사 검색, 벤처기업·투자유치 기업 검색, 공공 입찰 참여 기업 검색, 사업자 통계·시장 분석 API<br>[`korean-business-leads`](https://www.npmjs.com/package/korean-business-leads) — 마케팅 채널 사업자 검색, 휴대폰 번호 보유 사업자 검색, 이메일 보유 사업자 검색<br>[`korean-online-seller-search`](https://www.npmjs.com/package/korean-online-seller-search) — 온라인 셀러·쇼핑몰 사업자 검색<br>[`korean-new-closed-business`](https://www.npmjs.com/package/korean-new-closed-business) — 신설 사업자·법인 검색, 휴·폐업 변동 사업자 검색<br>[`korean-industry-business-search`](https://www.npmjs.com/package/korean-industry-business-search) — 외식·요식업 사업자 검색, 카페·디저트 사업자 검색, 병원·약국·의료기관 검색, 뷰티·미용·헬스 사업자 검색, 교육·학원·교습소 검색, 전국 등록공장·제조업 검색, IT·소프트웨어·스타트업 검색, 건설·건축·인테리어 사업자 검색, 부동산·공인중개사 검색<br>[`korean-business-by-area`](https://www.npmjs.com/package/korean-business-by-area) — 지역별 사업자 검색, 위치 반경 기반 사업자 검색, 근로자수·기업 규모별 검색<br>[`korean-venture-check`](https://www.npmjs.com/package/korean-venture-check) — 벤처기업 정보조회<br>[`korean-ecommerce-registration`](https://www.npmjs.com/package/korean-ecommerce-registration) — 통신판매업 신고 조회 | B2B 영업 리드 패키지 API · 기업 종합 분석 패키지 API · 상권·지역 분석 패키지 API |
 | 라이선스 정보 | - | 라이선스 정보 조회 |
@@ -229,7 +531,7 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 | 금융 | [`korean-crypto-market`](https://www.npmjs.com/package/korean-crypto-market) — 암호화폐 통합 시세·김치프리미엄<br>[`korean-exchange-rate`](https://www.npmjs.com/package/korean-exchange-rate) — 환율 조회(월평균·연평균·일별) | - |
 | 사회보험 | [`korean-employment-cert`](https://www.npmjs.com/package/korean-employment-cert) — 재직·보험료 확인 조회<br>[`korean-pension-history`](https://www.npmjs.com/package/korean-pension-history) — 국민연금 가입내역 조회, 국민연금 경력 이력 조회, 국민연금 연금산정용 가입내역 확인서 조회, 국민연금 일시금 지급내역 조회, 국민연금 개인회생 신청용 확인서 조회, 국민연금 연금소득 원천징수영수증 조회, 국민연금 수급증명서 재 조회<br>[`korean-pension-cert`](https://www.npmjs.com/package/korean-pension-cert) — 국민연금 소득공제용 납부확인서 조회, 국민연금 가입자 가입증명 조회, 국민연금 가입자증명서 조회, 국민연금보험료 납부확인서 조회, 국민연금보험료 미납증명 조회, 국민연금 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 국가 건강검진 결과 조회, 사업장 4대 사회보험료 조회, 건강·연금보험료 납부 현황 조회, 건강보험 통합조회· 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 국민연금 증명서 통합 조회, 개인회생 국민연금 증빙 통합 조회 | - |
 | 국세 | [`korean-personal-tax-records`](https://www.npmjs.com/package/korean-personal-tax-records) — 금융소득(이자·배당) 조회, 소득자료 확인 조회, 국세 신고내역 조회, 지급명세서 제출내역 조회, 근로소득지급명세서 조회, 국세 신고서 원본 PDF 조회, 소득 통합 조회, 국세 신고·납부 통합 조회<br>[`korean-cash-receipt`](https://www.npmjs.com/package/korean-cash-receipt) — 현금영수증 소득공제 내역 조회, 현금영수증 조회, 현금영수증 취소 조회, 현금영수증 정정 조회, 현금영수증 발급내역 조회<br>[`korean-income-cert`](https://www.npmjs.com/package/korean-income-cert) — 일용·간이·용역 소득내역 조회<br>[`korean-tax-cert`](https://www.npmjs.com/package/korean-tax-cert) — 국세 납부·환급·체납 조회<br>[`korean-business-sales-purchase`](https://www.npmjs.com/package/korean-business-sales-purchase) — 가맹점 매출내역 누계 조회, 사업자 매입내역 누계 조회, 소비자 사용내역 누계 조회, 사업자 매출 조회, 사업자 매입 조회, 사업자 증빙서류 통합 조회<br>[`korean-tax-clearance-cert`](https://www.npmjs.com/package/korean-tax-clearance-cert) — 소득금액증명 조회, 부가가치세 과세표준증명 조회, 표준재무제표증명 조회, 납부내역증명(납세사실증명) 조회, 납세증명서 조회, 폐업사실증명 조회<br>[`korean-pension-certificates`](https://www.npmjs.com/package/korean-pension-certificates) — 연금보험료등 소득세액 공제확인서 조회<br>[`korean-biz-registration-cert`](https://www.npmjs.com/package/korean-biz-registration-cert) — 사업자등록증명 조회<br>[`korean-etax-invoice`](https://www.npmjs.com/package/korean-etax-invoice) — 전자세금계산서 매출내역 조회, 전자세금계산서 매입내역 조회, 전자세금계산서 매출 합계표 조회, 전자세금계산서 매입 합계표 조회, 전자세금계산서 매입·매출 통계 조회, 전자세금계산서 조회, 수정세금계산서 조회, 전자세금계산서 전송 상태 조회<br>[`korean-tax-invoice-partners`](https://www.npmjs.com/package/korean-tax-invoice-partners) — 전자세금계산서 거래처 목록 조회, 전자세금계산서 내품목 목록 조회 | 소득 증빙서류 통합 조회 · 개인 국세 통합 조회 · 사업자 국세 통합 조회 |
-| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-family-certificates`](https://www.npmjs.com/package/korean-family-certificates) — 기본증명서 상세 조회, 가족관계증명서 상세 조회, 혼인관계증명서 상세 조회, 입양관계증명서 조회, 입양관계증명서 상세 조회, 친양자입양관계증명서 조회, 친양자입양관계증명서 상세 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | - |
+| 증명서 | [`korean-family-cert`](https://www.npmjs.com/package/korean-family-cert) — 기본증명서 조회, 가족관계증명서 조회, 혼인관계증명서 조회, 가족관계 증명서 통합 조회<br>[`korean-insurance-premium-cert`](https://www.npmjs.com/package/korean-insurance-premium-cert) — 건강보험료 납부확인서 조회 | 기본증명서 상세 조회 · 가족관계증명서 상세 조회 · 혼인관계증명서 상세 조회 · 입양관계증명서 조회 · 입양관계증명서 상세 조회 · 친양자입양관계증명서 조회 · 친양자입양관계증명서 상세 조회 |
 | 운전면허·범칙금 | [`korean-driver-license-check`](https://www.npmjs.com/package/korean-driver-license-check) — 운전면허 조회, 기납 과태료·범칙금 조회, 7년 무사고 조회, 운전·차량 행정 통합 조회 | 운전면허 보유·상태 조회 · 운전면허 정지기간 조회 · 운전면허 결격기간 조회 · 국제운전면허 발급 조회 · 교통 미납과태료 조회 · 교통 기납과태료 조회 · 교통 미납범칙금 조회 · 교통 기납범칙금 조회 · 교통법규 위반 사실확인 요청 조회 · 교통사고 사실확인원 대상 조회 · 교통민원 통합 조회 |
 | 지방세 | [`korean-life-records`](https://www.npmjs.com/package/korean-life-records) — 지방세 납부·환급 조회 | - |
 | 주택금융 | [`korean-housing-finance`](https://www.npmjs.com/package/korean-housing-finance) — 주택담보대출 조회, 주택자금대출 보증료 미환급금 조회, 주택연금 보증잔액 조회, 주택금융 대출진행단계 조회, 모기지론 신청결과 조회, 주택금융 통합 조회 | - |
@@ -278,39 +580,55 @@ Claude·Cursor 같은 MCP 클라이언트에서는 [`apick-mcp`](https://www.npm
 
 </details>
 
-## 자주 묻는 질문
+## 자주 묻는 질문 / FAQ
 
 **어떻게 동작하나요?**
 
 주소 목록을 보내 좌표를 받고, 좌표를 보내 주소와 행정구역을 받으며, 기준 위치에서 가까운 장소를 찾습니다.
 
+**How does it work?**
+
+Send a list of addresses to get coordinates, send coordinates to get the address and administrative district, and find nearby places from a reference location.
+
 **어떤 상황에 쓰나요?**
 
 지도 서비스, 배송 권역 계산, 매장 찾기에 씁니다.
+
+**When is it used?**
+
+Used for map services, delivery zone calculation, and store finders.
 
 **오류 응답은 요금이 차감되나요?**
 
 아니요. 오류 응답은 요금이 차감되지 않고, 정상 처리된 요청에만 포인트가 차감됩니다.
 
+**Are error responses charged?**
+
+No. Error responses are not charged; points are deducted only for successfully processed requests.
+
 **먼저 요금 없이 연동을 확인할 수 있나요?**
 
 `{ test: true }` 옵션을 주면 요금이 차감되지 않는 고정 응답으로 요청·응답 형식을 확인할 수 있습니다.
 
-## 함께 쓰는 라이브러리
+**Can I check the integration first without being charged?**
 
-| 패키지 | npm | GitHub |
+With the `{ test: true }` option, you can check the request and response format using a fixed response that is not charged.
+
+## 함께 쓰는 라이브러리 / Related packages
+
+| 패키지 Package | npm | GitHub |
 | --- | --- | --- |
 | korean-address-tools | [npm](https://www.npmjs.com/package/korean-address-tools) | [GitHub](https://github.com/lead788/korean-address-tools) |
 | korean-geo-measure | [npm](https://www.npmjs.com/package/korean-geo-measure) | [GitHub](https://github.com/lead788/korean-geo-measure) |
 
-## 링크
+## 링크 / Links
 
-- [개발가이드](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
-- [에이픽](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
-- 통합 SDK(모든 상품): [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
-- AI 도구(MCP, 모든 상품): [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
-- 기능별 패키지 전체 모음: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
+- [개발가이드 Developer guide](https://apick.app/dev_guide/geo_batch_geocode?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
+- [에이픽 APICK](https://apick.app/?utm_source=github&utm_medium=lib&utm_campaign=korean-geocode-batch)
+- 통합 SDK(모든 상품) / Unified SDK: [`apick-api`](https://www.npmjs.com/package/apick-api) · [GitHub](https://github.com/lead788/apick-api)
+- AI 도구(MCP, 모든 상품) / MCP tools: [`apick-mcp`](https://www.npmjs.com/package/apick-mcp) · [GitHub](https://github.com/lead788/apick-mcp)
+- 기능별 패키지 전체 모음 / All feature packages: [awesome-korean-api](https://github.com/lead788/awesome-korean-api)
 
-## 라이선스
+## 라이선스 / License
 
 MIT
